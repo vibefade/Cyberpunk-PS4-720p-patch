@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<Patch>
+  <TitleID>
+      <ID>CUSA16596</ID>
+  </TitleID>
+  <Metadata Title="Cyberpunk 2077" Name="60 FPS unlock" Note="Sets the display flip rate to 60 Hz. Original patch by iyaz32." AppElf="eboot.bin" AppVer="01.61" PatchVer="1.0" Author="iyaz32" Github="Snowyspider98">
+      <PatchList>
+          <!-- setne sil -> xor esi,esi ; nop ; nop  (flip rate 1 = 30 Hz -> 0 = 60 Hz). Original bytes: 400f95c6 -->
+          <Line Value="31f69090" Address="0x03e77fd5" Type="bytes"/>
+      </PatchList>
+  </Metadata>
+  <Metadata Title="Cyberpunk 2077" Name="PS4 Pro: fixed 720p render" Note="Locks the PS4 Pro internal render resolution to 720p." AppElf="eboot.bin" AppVer="01.61" PatchVer="1.0" Author="vibefade" Github="vibefade">
+      <PatchList>
+          <!-- PS4 Pro default render scale 0.8337 -> 0.5 (0.5 x 1440 = 720). Original bytes: 176c553f -->
+          <Line Value="0000003f" Address="0x0330547b" Type="bytes"/>
+          <Line Value="0000003f" Address="0x03305482" Type="bytes"/>
+          <!-- PS4 Pro dynamic resolution {min 900, mid 1200, max 1440, target 30 fps} -> {720, 720, 720, 60}.
+               Original bytes: 84030000b0040000a00500001e000000 -->
+          <Line Value="d0020000d0020000d00200003c000000" Address="0x04584a20" Type="bytes"/>
+      </PatchList>
+  </Metadata>
+  <Metadata Title="Cyberpunk 2077" Name="Base/Slim PS4: fixed 720p render" Note="Locks the base and Slim PS4 internal render resolution to 720p." AppElf="eboot.bin" AppVer="01.61" PatchVer="1.0" Author="vibefade" Github="vibefade">
+      <PatchList>
+          <!-- Base PS4 default render scale 0.8338 (900p) -> 0.6671 (720p of 1080). Original bytes: ad73553f -->
+          <Line Value="02c92a3f" Address="0x03305424" Type="bytes"/>
+          <Line Value="02c92a3f" Address="0x0330542b" Type="bytes"/>
+          <!-- Base PS4 dynamic resolution {min 720, mid 900, max 1080, target 30 fps} -> {720, 720, 720, 60}.
+               Original bytes: d002000084030000380400001e000000 -->
+          <Line Value="d0020000d0020000d00200003c000000" Address="0x04584a30" Type="bytes"/>
+      </PatchList>
+  </Metadata>
+</Patch>
