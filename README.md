@@ -78,7 +78,7 @@ All addresses include GoldHEN's `0x400000` load base.
    [default]
    /data/GoldHEN/plugins/game_patch.prx
    ```
-3. Copy `patches/xml/CUSA16596.xml` to `/data/GoldHEN/patches/xml/` on the console. This replaces any existing `CUSA16596.xml`, so back that file up first if you have one.
+3. Copy `CUSA16596.xml` to `/data/GoldHEN/patches/xml/` on the console. This replaces any existing `CUSA16596.xml`, so back that file up first if you have one.
 4. In GoldHEN's Plugin Settings, turn on **Enable Plugins Loader** and **Enable Game Patch Plugin**.
 5. In the patch menu, turn on **60 FPS unlock** and the 720p toggle for your console: **PS4 Pro: fixed 720p render** or **Base/Slim PS4: fixed 720p render**.
 6. Fully close and restart the game. GoldHEN should show a notification that the patches were applied.
